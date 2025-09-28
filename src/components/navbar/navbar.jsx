@@ -1,4 +1,4 @@
-export function Navbar({ cartCount , onCartClick ,onBack}) {
+export function Navbar({ cartCount ,onBack}) {
   return (
     <nav className="relative bg-blue-900 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -9,9 +9,11 @@ export function Navbar({ cartCount , onCartClick ,onBack}) {
 
           <div className="absolute left-1/2 transform -translate-x-1/2">
             <div className="flex space-x-4">
-              <a onClick={onBack}
+              <a onClick={()=>{
+                onBack("homepage");
+              }}
                 href="#"
-                className="rounded-md bg-gray-950/50 px-3 py-2 text-sm font-medium text-white"
+                className="rounded-md  px-3 py-2 text-sm font-medium text-white"
               >
                 HOMEPAGE
               </a>
@@ -27,7 +29,9 @@ export function Navbar({ cartCount , onCartClick ,onBack}) {
               >
                 WOMENS
               </a>
-              <a
+              <a onClick={()=>{
+                onBack("offers");
+              }}
                 href="#"
                 className="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white"
               >
@@ -43,8 +47,9 @@ export function Navbar({ cartCount , onCartClick ,onBack}) {
               className="block w-44 p-2 ps-5 text-sm text-blue-900 border border-blue-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 dark:bg-blue-700 dark:border-blue-600 dark:placeholder-blue-100 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
               placeholder="Search..."
             />
-
-            <button onClick={onCartClick}
+            <button onClick={()=>{
+                onBack("cart");
+              }}
               type="button"
               className="relative mt-2 mx-4 rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
               aria-label="Cart"
